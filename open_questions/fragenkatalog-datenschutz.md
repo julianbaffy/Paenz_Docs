@@ -106,7 +106,8 @@ Antwort:
 ### Schulung
 - **L25** Hat das Team in den letzten zwei Jahren eine Datenschutz-Schulung/-Unterweisung bekommen? Von wem?
 Antwort: Nein
-- **L26** Kennt jede:r im Team, an wen ein Datenschutzvorfall zu melden ist?
+- **L26** Weiß jede:r im Team, an wen ein Datenschutzvorfall zu melden ist?
+Nein: muss noch kommuniziert werden
 
 ---
 
