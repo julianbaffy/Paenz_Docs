@@ -8,7 +8,13 @@ Stand: 13.12.2026. Bitte kurz und stichpunktartig beantworten. „Weiß nicht“
 
 ### Organisation und Verantwortung
 - **V1** Wer ist aktuell im Vorstand (Name, Funktion, Amtszeit bis)? Wer ist für Datenschutz zuständig (Ansprechperson)?
+Antwort:
+Personalvorstand: Nils Bröring
+Finanzvorstand: Nils Szalla
+Haus und Hof: Philipp Mertens
+
 - **V2** Wie viele Personen gehen regelmäßig mit personenbezogenen Daten um (Team, Vorstand, Kassenwart:in, Eltern mit Ämtern)? Grob schätzen reicht. *(Hintergrund: Ab 20 Personen muss ein:e Datenschutzbeauftragte:r benannt werden.)*
+Antwort: ca. 6
 - **V3** Ist ein:e Datenschutzbeauftragte:r benannt (intern, extern oder über den Paritätischen)? Falls ja: Name und Kontakt; ist sie/er beim LDI NRW gemeldet?
 - **V4** Bietet der Paritätische NRW euch Datenschutz-Unterstützung an (Muster, Beratung, Rahmenvertrag mit einem externen DSB)? Wird sie genutzt?
 - **V5** Welche Eltern-Ämter haben Zugriff auf welche Daten (z. B. Kasse: Bankdaten; Aufnahme/Warteliste: Bewerberdaten; Personal: Personalakten)?
@@ -22,8 +28,10 @@ Stand: 13.12.2026. Bitte kurz und stichpunktartig beantworten. „Weiß nicht“
   - Vereins- oder Mitgliederverwaltungssoftware
   - Bank / Online-Banking, Lastschrifteinzug
   - Kita-App oder Messenger (z. B. WhatsApp, Signal, Threema, Kita-Info-App)
-  - Fotodienstleister
-  - IT-Betreuung / Wartung des Laptops
+Antwort:
+- Hosting, Domain, E-Mail: profihost.com
+- Messenger: 
+
 - **V8** Gibt es eine Vereinbarung mit dem Jugendamt Köln nach § 8a SGB VIII? Wo liegt sie?
 
 ### Mitglieder, Aufnahme, Warteliste
@@ -41,19 +49,25 @@ Stand: 13.12.2026. Bitte kurz und stichpunktartig beantworten. „Weiß nicht“
 
 ### Website und Öffentlichkeit
 - **V18** Wer pflegt die Website? Gibt es ein Kontaktformular, Google Maps, eingebettete Videos, Statistik, Schriftarten von Google oder Font Awesome?
+Antwort:
+vgl. docs/Datenschutz/datenschutz_website.md
 - **V19** Gibt es Social-Media-Auftritte (Instagram, Facebook o. Ä.)? Falls ja: Was wird dort gepostet?
+Antwort: Nein
 - **V20** Stimmen Impressum und Datenschutzerklärung (Stand Juli 2026) noch? Vorstand, Registernummer, Telefon, E-Mail?
+Antwort: Siehe V18
 
 ### Vorfälle und Kontrolle
 - **V21** Gab es in den letzten Jahren Datenschutzvorfälle (verlorenes Gerät, falsch versendete Mail, Einbruch)? Wie wurden sie behandelt?
+Antwort: Nein
 - **V22** Wann wurde das Datenschutzkonzept zuletzt vom Vorstand beschlossen? Soll die Neufassung vom Vorstand oder von der Mitgliederversammlung beschlossen werden?
+Antwort: Nie
 
 ---
 
 ## B. Fragen an die Kitaleitung
 
 ### Geräte und Software
-- **L1** Welche Geräte gibt es in der Kita (Laptop, PC, Tablet, Diensthandy, Digitalkamera, Drucker/Scanner, digitaler Bilderrahmen)? Wem gehören sie (Verein / privat)?
+- **L1** Welche Geräte gibt es in der Kita (Laptop, PC, Diensthandy, Digitalkamera, Drucker/Scanner)? Wem gehören sie (Verein / privat)?
 - **L2** Für jedes Gerät: Passwortschutz? Festplattenverschlüsselung? Automatische Sperre? Virenschutz und Updates? Wer kennt die Passwörter?
 - **L3** Welche Programme/Dienste nutzt ihr im Alltag (Office, E-Mail-Programm, Cloud, Dokumentations-Software, Kita-App, Dienstplan-Tool)?
 - **L4** Welche E-Mail-Adresse(n) nutzt das Team? Dienstlich (@elterninitiative-paenz.de) oder privat?
@@ -68,6 +82,7 @@ Stand: 13.12.2026. Bitte kurz und stichpunktartig beantworten. „Weiß nicht“
 ### Daten über Kinder
 - **L10** Welche Gesundheitsdaten werden erfasst (Allergien, Unverträglichkeiten, Medikamente, Impfstatus/Masernnachweis, U-Heft-Kontrolle, Diagnosen, Therapien)? Wo und wie dokumentiert?
 - **L11** Bildungsdokumentation: Welches Verfahren nutzt ihr (z. B. BaSiK, Portfolio, Lerngeschichten)? Papier oder digital? Liegt die schriftliche Zustimmung der Eltern vor?
+Antwort: Portfolion in Papierform
 - **L12** Was passiert mit der Bildungsdokumentation, wenn das Kind die Kita verlässt (Übergabe an Eltern? Weitergabe an Grundschule nur mit Zustimmung? Vernichtung wann)?
 - **L13** Werden Daten an Dritte weitergegeben (Grundschule, Therapeut:innen, Frühförderung, Gesundheitsamt, Jugendamt)? Gibt es dafür Schweigepflichtentbindungen?
 - **L14** Wie werden Fälle nach § 8a SGB VIII (Kindeswohlgefährdung) dokumentiert? Wo liegen diese Unterlagen, wer hat Zugriff?
@@ -79,15 +94,18 @@ Stand: 13.12.2026. Bitte kurz und stichpunktartig beantworten. „Weiß nicht“
 - **L18** Gibt es Videoaufnahmen (z. B. für Feste, zur Beobachtung)?
 - **L19** Wie viele Familien haben die Foto-Einwilligung (Anlage 3) unterschrieben? Wie wird bei Kindern ohne Einwilligung verfahren?
 - **L20** Fotografieren Eltern bei Festen selbst? Gibt es dafür eine Regel?
-- **L21** Wird YouTube o. Ä. mit den Kindern genutzt? Über welches Gerät und welches Konto?
 
 ### Kommunikation mit Eltern
 - **L22** Über welche Kanäle informiert ihr Eltern (Aushang, E-Mail, Messenger, App, Elternpost)? Werden dabei Kinder namentlich genannt?
+Antwort:
+- Aushänge in der Kita mit namentlicher Nennung (z. B. Schlafzeiten, Abholungszeiten)
+- Email
 - **L23** Wie werden Elterngespräche dokumentiert und wo abgelegt?
 - **L24** Gibt es Hospitationen oder Praktikant:innen? Unterschreiben sie eine Verschwiegenheitserklärung?
 
 ### Schulung
 - **L25** Hat das Team in den letzten zwei Jahren eine Datenschutz-Schulung/-Unterweisung bekommen? Von wem?
+Antwort: Nein
 - **L26** Kennt jede:r im Team, an wen ein Datenschutzvorfall zu melden ist?
 
 ---
