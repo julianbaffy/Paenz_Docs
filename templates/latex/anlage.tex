@@ -1,0 +1,60 @@
+% Layout für kurze Dokumente (Anlagen, Formulare, Merkblätter).
+% Aktiv, wenn im YAML-Kopf  layout: anlage  steht. Wird nach header.tex
+% eingebunden und überschreibt nur, was für kurze Dokumente anders ist:
+%   - keine Titelseite, kein Inhaltsverzeichnis, keine Breadcrumbs
+%   - kompakter Titelblock oben auf Seite 1 (erzeugt von
+%     templates/pandoc/kurzdokument.lua aus title, subtitle, reihe, ...)
+%   - Kopfzeile: Dokumentreihe links (z. B. „Anlage 1 zum Datenschutzkonzept"),
+%     Logo rechts; auf Seite 1 nur das Logo
+%   - nummerierte Abschnitte (1., 2., ...) mit kleineren Überschriften
+
+\newcommand{\dokreihe}{}
+\newcommand{\dokstatus}{}
+
+% --- Kopf- und Fußzeile ---
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\dokreihe}
+\fancyhead[R]{\IfFileExists{templates/logo_square.png}{\includegraphics[height=0.75cm]{templates/logo_square.png}}{}}
+\fancyfoot[L]{\small\color{gray}Version \docversion\ (\gitversion)\ifx\dokstatus\empty\else\ \textperiodcentered\ \dokstatus\fi}
+\fancyfoot[R]{\small\color{gray}Seite \thepage\ von \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headsep}{0.7cm}
+
+\fancypagestyle{ersteseite}{%
+  \fancyhead[L]{}%
+}
+
+% --- Überschriften: nummeriert, eine Stufe kleiner als im Langdokument ---
+\titleformat{\section}
+  {\displayfont\color{vereinfarbe}\large\bfseries}
+  {\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.8cm}{0.25cm}
+\titleformat{\subsection}
+  {\displayfont\color{vereinfarbe}\normalsize\bfseries}
+  {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.5cm}{0.15cm}
+
+% Absätze mit Abstand statt Einzug, Listen etwas kompakter
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% Titelblock (vom Lua-Filter aufgerufen)
+% #1 Reihe, #2 Titel, #3 Untertitel, #4 Metazeile
+\newcommand{\anlagenkopf}[4]{%
+  \thispagestyle{ersteseite}%
+  \begingroup\setlength{\parskip}{0pt}%
+  \vspace*{-0.6cm}%
+  \ifx\relax#1\relax\else{\small\bfseries\color{vereinfarbe}\MakeUppercase{#1}}\par\vspace{0.25cm}\fi
+  {\displayfont\LARGE\bfseries\color{black}#2\par}%
+  \ifx\relax#3\relax\else\vspace{0.15cm}{\large\color{black!75}#3\par}\fi
+  \vspace{0.3cm}{\color{vereinfarbe}\rule{\linewidth}{0.8pt}}\par
+  \vspace{0.1cm}{\footnotesize\color{gray}#4\par}%
+  \endgroup
+  \vspace{0.3cm}%
+}
+
+\AtBeginDocument{%
+  \setcounter{secnumdepth}{1}%
+  \renewcommand{\maketitle}{}%
+  \renewcommand{\tableofcontents}{}%
+}

@@ -8,7 +8,8 @@ versioniert mit Git, generiert als PDF mit [Pandoc](https://pandoc.org/).
 ```
 docs/                        Markdown-Quelldateien (eine Datei je Dokument)
 templates/weasyprint/        HTML-Vorlage + CSS für den WeasyPrint-Weg
-templates/latex/             LaTeX-Header für den LaTeX-Weg
+templates/latex/             LaTeX-Header (header.tex, formular.tex, anlage.tex)
+templates/pandoc/            Lua-Filter (ausfüllbare Felder, Titelblock für Anlagen)
 dist/                        generierte PDFs (nicht versioniert, siehe .gitignore)
 .github/workflows/           GitHub Actions: baut PDFs automatisch
 ```
@@ -52,8 +53,56 @@ Titelseite (wenn title: true), Status (z. B. „Entwurf"), Versionsnummer und Da
 durchnummerierte Überschriften bzw. Paragraphen, Kopfzeile mit
 breadcrumps der sections und Logo, Fußzeile mit Versionsnummer und Seitenzahl.
 
+Zusätzliche Felder für kurze Dokumente (siehe „Layout für Anlagen"):
+
+```m
+layout: anlage
+reihe: "Anlage 1 zum Datenschutzkonzept"
+```
+
 Farben und Schrift ändern:
 `templates/latex/header.tex` (`\definecolor{vereinfarbe}{...}`).
+
+## Layout für Anlagen (kurze Dokumente)
+
+Mit `layout: anlage` im YAML-Kopf wird statt Titelseite und
+Inhaltsverzeichnis ein kompakter Titelblock oben auf Seite 1 gesetzt
+(Reihe, Titel, Untertitel, Version, Stand, Status). Die Kopfzeile zeigt die
+`reihe` (z. B. „Anlage 1 zum Datenschutzkonzept") und das Logo, auf Seite 1
+nur das Logo. Abschnitte werden nummeriert (1., 2., …), Absätze stehen mit
+Abstand statt Einzug. Gestaltung: `templates/latex/anlage.tex`.
+Beispiel: `docs/Datenschutz/anlage-1-verpflichtungserklaerung.md`.
+
+## Ausfüllbare Formularfelder
+
+In jedem Dokument können PDF-Formularfelder gesetzt werden, die man in
+Acrobat, Vorschau (macOS) oder im Browser am Bildschirm ausfüllen kann.
+Leer ausgedruckt bleiben sie als Schreiblinie bzw. Kästchen sichtbar.
+
+```m
+Name: []{.feld name="name"}                     Textfeld (6 cm)
+Ort: []{.feld name="ort" breite="4cm"}          Textfeld mit Breite
+[]{.feld name="notiz" zeilen="4"}               mehrzeiliges Textfeld
+[]{.ankreuzen name="ja"} Ich stimme zu.         Ankreuzfeld
+[]{.unterschrift text="Unterschrift"}           Unterschriftslinie
+
+::: {.formular labelbreite="4cm"}               Beschriftung links,
+Name, Vorname: []{.feld name="name"}            Feld füllt den Rest der Zeile
+Funktion: []{.feld name="funktion"}
+:::
+
+:::: spalten                                    Spalten nebeneinander,
+::: spalte                                      z. B. für zwei Unterschriften
+...
+:::
+::: spalte
+...
+:::
+::::
+```
+
+`name` muss je Dokument eindeutig sein (fehlt er, wird er erzeugt).
+Umsetzung: `templates/pandoc/formular.lua` und `templates/latex/formular.tex`.
 
 ## Ein neues Dokument ergänzen
 
@@ -92,6 +141,6 @@ Vorschlag in `main` übernommen wird.
 
 # To Do
 
-- Anlagen zu Datenschutzkonzept mit Eingabefeldern? (u. a. Erklärung von MItarbeitenden, Übergabeprotokoll von Dokumentation an Eltern bei Austritt, weitere?)
+- Weitere Anlagen zum Datenschutzkonzept mit Eingabefeldern (Übergabeprotokoll Dokumentation an Eltern bei Austritt, Foto-Einwilligung, Vorfallmeldung, …)
 - Aktuelle Dateien als MD einpflegen. Bisher nur Plazhalter, außer Pädagorisches Konzept.
-- neues Template für kurze Dateien (Anlagen)?
+- GitHub-Workflow baut noch mit WeasyPrint statt XeLaTeX; Arial fehlt unter Ubuntu.

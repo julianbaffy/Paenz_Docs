@@ -1,0 +1,68 @@
+% Makros für ausfüllbare Formularfelder (PDF/AcroForm über hyperref).
+% Werden vom Lua-Filter templates/pandoc/formular.lua erzeugt; Syntax und
+% Beispiele stehen dort. Wird vom Makefile immer eingebunden.
+
+% hyperref lädt Pandoc selbst; hier nur Feld-Darstellung festlegen.
+\AtBeginDocument{%
+  \hypersetup{pdfborder={0 0 0}}%
+  % Felder ohne eigene Beschriftung ausgeben (Beschriftung steht im Text)
+  \def\LayoutTextField#1#2{#2}%
+  \def\LayoutCheckField#1#2{#2}%
+}
+
+\definecolor{feldhintergrund}{HTML}{EEF3F1}  % sehr helles Vereinsgrün
+\definecolor{feldlinie}{HTML}{8AA39A}
+
+\newlength{\formlabelbreite}
+\setlength{\formlabelbreite}{4.5cm}
+\newlength{\formrestbreite}   % wird im Formularblock gesetzt: Zeile minus Beschriftung
+
+% Einzeiliges Textfeld mit Unterstrich (bleibt beim Ausdruck als
+% Schreiblinie sichtbar, wenn das Feld leer ist).
+% #1 Name, #2 Breite, #3 Vorbelegung
+\newcommand{\formfeld}[3]{%
+  \leavevmode
+  \rlap{\color{feldlinie}\rule[-0.3em]{#2}{0.5pt}}%
+  \raisebox{-0.25em}{\TextField[name=#1, width=#2, height=1.25em,
+    borderwidth=0, backgroundcolor=feldhintergrund, charsize=10pt,
+    default={#3}, value={#3}]{}}%
+}
+
+% Mehrzeiliges Textfeld mit dünnem Rahmen
+% #1 Name, #2 Breite, #3 Anzahl Zeilen, #4 Vorbelegung
+\newcommand{\formfeldmehrzeilig}[4]{%
+  \par\noindent
+  \TextField[name=#1, width=#2, height=#3\baselineskip, multiline=true,
+    bordercolor=feldlinie, borderwidth=0.5,
+    backgroundcolor=feldhintergrund, charsize=10pt,
+    default={#4}, value={#4}]{}\par
+}
+
+% Ankreuzfeld. #1 Name, #2 true/false
+% Steht davor schon Text, wird der Abstand auf 1.2em vergrößert, damit
+% mehrere Optionen in einer Zeile gut unterscheidbar sind.
+\newcommand{\formankreuzen}[2]{%
+  \ifhmode\ifdim\lastskip>0pt\unskip\hspace{1.2em}\fi\fi
+  \leavevmode\raisebox{-0.15em}{\CheckBox[name=#1, width=0.9em, height=0.9em,
+    bordercolor=feldlinie, borderwidth=0.5, backgroundcolor=feldhintergrund,
+    checked=#2]{}}\,%
+}
+
+% Unterschriftslinie mit Beschriftung darunter (nicht ausfüllbar).
+% #1 Breite, #2 Beschriftung
+\newcommand{\formunterschrift}[2]{%
+  \par\vspace{1.1cm}\noindent
+  {\color{black}\rule{#1}{0.5pt}}\par\nobreak
+  \noindent{\footnotesize\color{gray}#2}\par
+}
+
+% Formularblock: Beschriftung links in fester Breite, Feld rechts.
+\newenvironment{formularblock}[1]{%
+  \par\setlength{\formlabelbreite}{#1}%
+  \setlength{\formrestbreite}{\dimexpr\linewidth-\formlabelbreite\relax}%
+  \setlength{\parskip}{0.55em}\setlength{\parindent}{0pt}%
+}{\par}
+\newcommand{\formzeile}[2]{%
+  \noindent\parbox[t]{\formlabelbreite}{\raggedright #1}%
+  \parbox[t]{\formrestbreite}{\raggedright\setlength{\parskip}{0.3em}#2}\par
+}
