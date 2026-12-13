@@ -92,6 +92,6 @@ Vorschlag in `main` übernommen wird.
 
 # To Do
 
-- Anlagen zu Datenschutzkonzept mit Eingabefeldern?
+- Anlagen zu Datenschutzkonzept mit Eingabefeldern? (u. a. Erklärung von MItarbeitenden, Übergabeprotokoll von Dokumentation an Eltern bei Austritt, weitere?)
 - Aktuelle Dateien als MD einpflegen. Bisher nur Plazhalter, außer Pädagorisches Konzept.
 - neues Template für kurze Dateien (Anlagen)?
